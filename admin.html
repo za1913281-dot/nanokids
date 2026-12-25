@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E4D4F">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>لوحة الإدارة</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5F7F6;--card:#fff;--ink:#1D3336;--ink2:#4B6266;--muted:#88999B;
+    --line:#E6EBEA;--teal:#0E4D4F;--teal2:#146A6D;--coral:#FF7A5C;--sun:#F7B32B;
+    --mint:#E4F4EA;--green:#1E7A4B;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Almarai',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .adm{max-width:620px;margin:0 auto;padding:16px 14px 50px}
+  h1{font-family:'Baloo Bhaijaan 2',sans-serif;font-size:24px;margin:8px 0 14px}
+  .tabs{display:flex;gap:7px;margin-bottom:16px;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:5}
+  .tabs button{flex:1;padding:11px 6px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:12.5px;color:var(--ink2)}
+  .tabs button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .ord{background:#fff;border-radius:18px;padding:14px;margin-bottom:11px;box-shadow:0 2px 12px rgba(29,51,54,.05);border:1px solid var(--line)}
+  .ord.new{border-color:#F7D9A0;box-shadow:0 2px 12px rgba(247,179,43,.13)}
+  .ord .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+  .ord .code{font-weight:800;font-size:14px;letter-spacing:.06em;color:var(--teal)}
+  .st{font-size:10.5px;padding:4px 10px;border-radius:99px;background:#EEF1F0;color:var(--ink2);font-weight:700}
+  .st.new{background:#FFF1D2;color:#8A5B00}
+  .st.confirmed{background:#E3F0EE;color:var(--teal)}
+  .st.delivered{background:var(--mint);color:var(--green)}
+  .st.cancelled{background:#FBE7E3;color:#B23A22}
+  .kv{font-size:12.5px;color:var(--ink2);line-height:1.95}
+  .kv b{color:var(--ink)}
+  .items{font-size:12px;color:var(--ink2);margin:9px 0;line-height:1.9;background:#FAFCFB;border-radius:12px;padding:9px 11px}
+  .acts{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+  .acts a,.acts button{font-size:12px;padding:10px 14px;border-radius:11px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--ink2)}
+  .acts .call{background:var(--teal);color:#fff;border-color:var(--teal);flex:1;text-align:center}
+  .acts .wa{background:#fff;color:#126B35;border-color:#BCE8CC}
+  .acts .small{font-size:11.5px;padding:8px 11px}
+  .pf{background:#fff;border-radius:18px;padding:14px;margin-bottom:10px;border:1px solid var(--line)}
+  .pf label{font-size:12px;font-weight:700;display:block;margin:0 0 5px;color:var(--ink2)}
+  .pf input,.pf select,.pf textarea{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line);font-size:15px;margin-bottom:10px;background:#FCFDFD;font-family:inherit;color:var(--ink)}
+  .pf textarea{min-height:74px;resize:vertical}
+  .pf .mini{font-size:11px;color:var(--muted);margin:-5px 0 10px;line-height:1.6}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:12px;font-weight:700;font-size:13.5px;border:1px solid transparent;cursor:pointer}
+  .btn-primary{background:var(--teal);color:#fff}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink2)}
+  .btn-block{width:100%}
+  .btn[disabled]{opacity:.55}
+  .lock{max-width:350px;margin:14vh auto;padding:26px 22px;text-align:center;background:#fff;border-radius:22px;box-shadow:0 18px 50px rgba(29,51,54,.1)}
+  .lock h1{font-size:23px;margin:0 0 4px}
+  .lock p{font-size:12.5px;color:var(--muted);margin:0 0 18px}
+  .lock input{width:100%;padding:15px;border-radius:14px;border:1.5px solid var(--line);text-align:center;font-size:20px;letter-spacing:.28em;margin-bottom:10px;font-family:inherit}
+  .lock .err{font-size:12px;color:#C8384F;min-height:18px;margin-bottom:8px}
+  .toastx{position:fixed;bottom:18px;left:0;right:0;text-align:center;z-index:99;pointer-events:none}
+  .toastx span{background:#1D3336;color:#fff;padding:11px 20px;border-radius:99px;font-size:12.5px;font-weight:700;display:inline-block}
+  .sum{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:6px 0 14px}
+  .empty{text-align:center;padding:44px 16px;color:var(--muted);font-size:13px}
+  .thumb{width:52px;height:66px;object-fit:cover;border-radius:9px;background:#F4F1EC}
+  .prow{display:flex;gap:10px;align-items:center;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .prow:last-child{border:0;margin:0;padding:0}
+  .prow .nm{flex:1;min-width:0;font-size:13px;font-weight:700}
+  .prow .sub{font-size:10.5px;color:var(--muted);font-weight:400;margin-top:2px}
+  .prow button{font-size:12px;font-weight:700;color:var(--teal)}
+  .sec-t{font-family:'Baloo Bhaijaan 2',sans-serif;font-size:16px;margin:4px 0 10px}
+</style>
+</head>
+<body>
+<div id="adm" class="adm"></div>
+<div id="toast" class="toastx"></div>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
